@@ -16,3 +16,29 @@ Copy .env.example as .env and replace variables
 cp .env.example .env
 # Open .env in Editor
 ```
+
+## Using testclient
+
+Health query
+
+```bash
+$ python client.py
+200
+{'status': 'ok'}
+```
+
+Valid question
+
+```bash
+$ python client.py question "How are you?"
+200
+{'answer': 'Stub response to: How are you?'}
+```
+
+Wrong question parameter name
+
+```bash
+$ python client.py myquestion "How are you?"
+422
+{'detail': [{'type': 'missing', 'loc': ['body', 'question'], 'msg': 'Field required', 'input': {'myquestion': 'How are you?'}}]}
+```
